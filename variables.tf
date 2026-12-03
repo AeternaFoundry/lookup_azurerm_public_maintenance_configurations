@@ -12,6 +12,21 @@ EOT
     recur_every = optional(string)
     scope       = optional(string)
   }))
-  # Note: 2 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  validation {
+    condition = alltrue([
+      for k, v in var.public_maintenance_configurations_lookup : (
+        v.scope == null || (contains(["Extension", "Host", "InGuestPatch", "OSImage", "SQLDB", "SQLManagedInstance"], v.scope))
+      )
+    ])
+    error_message = "must be one of: Extension, Host, InGuestPatch, OSImage, SQLDB, SQLManagedInstance"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.public_maintenance_configurations_lookup : (
+        v.recur_every == null || (contains(["Monday-Thursday", "Friday-Sunday"], v.recur_every))
+      )
+    ])
+    error_message = "must be one of: Monday-Thursday, Friday-Sunday"
+  }
 }
 
