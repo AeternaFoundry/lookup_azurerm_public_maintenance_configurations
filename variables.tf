@@ -5,12 +5,17 @@ Optional:
     - location
     - recur_every
     - scope
+    - timeouts (block):
+        - read (optional)
 EOT
 
   type = map(object({
     location    = optional(string)
     recur_every = optional(string)
     scope       = optional(string)
+    timeouts = optional(object({
+      read = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
