@@ -23,7 +23,7 @@ EOT
         v.scope == null || (contains(["Extension", "Host", "InGuestPatch", "OSImage", "SQLDB", "SQLManagedInstance"], v.scope))
       )
     ])
-    error_message = "must be one of: Extension, Host, InGuestPatch, OSImage, SQLDB, SQLManagedInstance"
+    error_message = "must be one of: \"Extension\", \"Host\", \"InGuestPatch\", \"OSImage\", \"SQLDB\", \"SQLManagedInstance\""
   }
   validation {
     condition = alltrue([
@@ -31,7 +31,7 @@ EOT
         v.recur_every == null || (contains(["Monday-Thursday", "Friday-Sunday"], v.recur_every))
       )
     ])
-    error_message = "must be one of: Monday-Thursday, Friday-Sunday"
+    error_message = "must be one of: \"Monday-Thursday\", \"Friday-Sunday\""
   }
 }
 
